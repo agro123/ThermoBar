@@ -1,0 +1,25 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+000000000000000000000064 = { isa = PBXFileReference; path = "Sources/App/main.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000C8 = { isa = PBXBuildFile; fileRef = 000000000000000000000064; };
+000000000000000000000065 = { isa = PBXFileReference; path = "Sources/Monitoring/TemperatureMonitor.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000C9 = { isa = PBXBuildFile; fileRef = 000000000000000000000065; };
+000000000000000000000066 = { isa = PBXFileReference; path = "Sources/SMC/SMC.c"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.c.c; };
+0000000000000000000000CA = { isa = PBXBuildFile; fileRef = 000000000000000000000066; };
+000000000000000000000067 = { isa = PBXFileReference; path = "Sources/Sensors/SensorReader.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000CB = { isa = PBXBuildFile; fileRef = 000000000000000000000067; };
+000000000000000000000068 = { isa = PBXFileReference; path = "Sources/Sensors/TemperatureProvider.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000CC = { isa = PBXBuildFile; fileRef = 000000000000000000000068; };
+000000000000000000000069 = { isa = PBXFileReference; path = "Sources/System/LoginItemManager.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000CD = { isa = PBXBuildFile; fileRef = 000000000000000000000069; };
+00000000000000000000006A = { isa = PBXFileReference; path = "Sources/System/Preferences.swift"; sourceTree = SOURCE_ROOT; lastKnownFileType = sourcecode.swift; };
+0000000000000000000000CE = { isa = PBXBuildFile; fileRef = 00000000000000000000006A; };
+00000000000000000000012C = { isa = PBXFileReference; path = ThermoBar.app; sourceTree = BUILT_PRODUCTS_DIR; explicitFileType = wrapper.application; };
+00000000000000000000012D = { isa = PBXGroup; children = (000000000000000000000064,000000000000000000000065,000000000000000000000066,000000000000000000000067,000000000000000000000068,000000000000000000000069,00000000000000000000006A,00000000000000000000012C); sourceTree = "<group>"; };
+00000000000000000000012E = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (0000000000000000000000C8,0000000000000000000000C9,0000000000000000000000CA,0000000000000000000000CB,0000000000000000000000CC,0000000000000000000000CD,0000000000000000000000CE); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000136 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.thermobar.app; PRODUCT_NAME = ThermoBar; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 13.0; ARCHS = arm64; SWIFT_VERSION = 5.0; INFOPLIST_FILE = Resources/Info.plist; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = NO; SWIFT_OBJC_BRIDGING_HEADER = Sources/SMC/include/SMC.h; HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/SMC/include"; OTHER_LDFLAGS = "-framework IOKit -framework AppKit -framework ServiceManagement"; DEAD_CODE_STRIPPING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+000000000000000000000137 = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.thermobar.app; PRODUCT_NAME = ThermoBar; ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 13.0; ARCHS = arm64; SWIFT_VERSION = 5.0; INFOPLIST_FILE = Resources/Info.plist; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = NO; SWIFT_OBJC_BRIDGING_HEADER = Sources/SMC/include/SMC.h; HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/SMC/include"; OTHER_LDFLAGS = "-framework IOKit -framework AppKit -framework ServiceManagement"; DEAD_CODE_STRIPPING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Osize"; SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; };
+000000000000000000000140 = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000136,000000000000000000000137); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+00000000000000000000014A = { isa = PBXNativeTarget; name = ThermoBar; productName = ThermoBar; productReference = 00000000000000000000012C; productType = "com.apple.product-type.application"; buildConfigurationList = 000000000000000000000140; buildPhases = (00000000000000000000012E); buildRules = (); dependencies = (); };
+000000000000000000000154 = { isa = PBXProject; buildConfigurationList = 000000000000000000000140; compatibilityVersion = "Xcode 14.0"; developmentRegion = es; knownRegions = (es,en); mainGroup = 00000000000000000000012D; targets = (00000000000000000000014A); projectDirPath = ""; projectRoot = ""; attributes = { LastUpgradeCheck = 2610; }; };
+}; rootObject = 000000000000000000000154; }

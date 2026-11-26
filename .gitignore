@@ -1,0 +1,12 @@
+.build/
+build/
+dist/
+.DS_Store
+.swiftpm/
+
+# Informes y evidencias locales de auditoría
+docs/AUDIT.md
+docs/audit-evidence/
+docs/BENCHMARKS.md
+docs/BENCHMARK_SAMPLES.txt
+docs/SENSOR_PROBE.txt
