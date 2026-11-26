@@ -13,6 +13,7 @@ trap 'rm -rf -- "$STAGING"' EXIT
 APP="$STAGING/ThermoBar.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp build/products/Release/ThermoBar.app/Contents/MacOS/ThermoBar "$APP/Contents/MacOS/"
+cp Resources/ThermoBar.icns "$APP/Contents/Resources/"
 cp Resources/Stats-LICENSE.txt "$APP/Contents/Resources/"
 cp Resources/Info.plist "$APP/Contents/"
 strip -x "$APP/Contents/MacOS/ThermoBar"
