@@ -33,15 +33,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   monitor.start(interval:preferences.interval)
  }
  func menuWillOpen(_ menu: NSMenu) {
+  if preferences.interval == 0 { monitor.readManually() }
   menu.removeAllItems()
   for title in ["ThermoBar",processor] { let row=NSMenuItem(title:title,action:nil,keyEquivalent:""); menu.addItem(row) }
-  menu.addItem(.separator()); menu.addItem(temperatureItem); menu.addItem(.separator())
+  menu.addItem(.separator()); menu.addItem(temperatureItem)
+  if preferences.interval == 0 { menu.addItem(NSMenuItem(title:"* Última lectura; puede estar desactualizada",action:nil,keyEquivalent:"")) }
+  menu.addItem(.separator())
   let intervals=NSMenuItem(title:"Intervalo de actualización",action:nil,keyEquivalent:"")
   let submenu=NSMenu()
   for seconds in Preferences.intervals {
    let row=NSMenuItem(title:"\(seconds) segundos",action:#selector(changeInterval(_:)),keyEquivalent:"")
    row.target=self; row.tag=seconds; row.state=seconds==preferences.interval ? .on : .off; submenu.addItem(row)
   }
+  let manual=NSMenuItem(title:"Solo al hacer clic",action:#selector(changeInterval(_:)),keyEquivalent:"")
+  manual.target=self; manual.tag=0; manual.state=preferences.interval == 0 ? .on : .off; submenu.addItem(manual)
   intervals.submenu=submenu; menu.addItem(intervals)
   let pending=LoginItemManager.status == .requiresApproval
   let login=NSMenuItem(title:pending ? "Inicio de sesión: aprobar en Ajustes…" : "Iniciar al iniciar sesión",action:#selector(toggleLogin),keyEquivalent:"")

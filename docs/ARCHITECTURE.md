@@ -55,3 +55,9 @@ hoc y verificación. El diagnóstico y tests nunca se empaquetan. App Sandbox
 permanece deshabilitado por la interfaz AppleSMC no documentada; no se añadieron
 entitlements ni se modificaron protecciones globales. Mínimo compilado no equivale
 a ejecución validada en todas las versiones de macOS.
+
+El intervalo 0 representa modo manual en UserDefaults. Al seleccionarlo se
+cancela el temporizador y se muestra N/D hasta abrir el menú. La lectura se
+realiza en la misma cola serial, sin tareas superpuestas, y se marca siempre con
+asterisco como última lectura potencialmente desactualizada. Dormir cierra la
+conexión; despertar restaura N/D sin leer hasta el siguiente clic.

@@ -9,6 +9,8 @@ public final class TemperatureMonitor {
     private var state = ReadingState()
     private var retry = RetryPolicy()
     private var interval = 5
+    private var manual = false
+    private var active = false
     private var generation = 0
     private var isReading = false
     private var needsInitialRead = false
@@ -19,7 +21,15 @@ public final class TemperatureMonitor {
     public init(provider: TemperatureProvider) { access = ProviderAccess(provider) }
 
     public func start(interval: Int) {
-        guard Preferences.intervals.contains(interval) else { return }
+        guard Preferences.intervals.contains(interval) || interval == 0 else { return }
+        if interval == 0 {
+            generation += 1; active = true; manual = true
+            timer?.cancel(); timer = nil; needsInitialRead = false
+            state = ReadingState(); lastText = nil
+            onChange?("CPU N/D")
+            return
+        }
+        active = true; manual = false
         generation += 1
         self.interval = interval
         retry = RetryPolicy()
@@ -38,6 +48,7 @@ public final class TemperatureMonitor {
     /// AppKit on a synchronous IOKit call. Quit waits using terminateLater.
     public func stop(completion: (@MainActor @Sendable () -> Void)? = nil) {
         generation += 1
+        active = false; manual = false
         timer?.cancel()
         timer = nil
         needsInitialRead = false
@@ -48,6 +59,33 @@ public final class TemperatureMonitor {
         access.queue.async {
             access.close()
             if let completion { DispatchQueue.main.async(execute: completion) }
+        }
+    }
+
+    /// Manual samples are always labelled as the last reading: their age
+    /// grows without a timer, so they are never presented as live values.
+    public func readManually() {
+        guard active, manual, !isReading else { return }
+        isReading = true
+        let token = generation
+        let access = access
+        access.queue.async { [self] in
+            let value: Double?
+            do {
+                let reading = try access.read()
+                guard Temperature.valid(reading) else { throw ThermalError.unavailable }
+                value = reading
+            } catch { access.close(); value = nil }
+            DispatchQueue.main.async { [self] in
+                isReading = false
+                guard active else { return }
+                if token != generation {
+                    if !manual && needsInitialRead { tick() }
+                    return
+                }
+                let text = value.map { Temperature.text($0) + "*" } ?? "CPU N/D"
+                if text != lastText { lastText = text; onChange?(text) }
+            }
         }
     }
 
@@ -91,6 +129,8 @@ public final class TemperatureMonitor {
             let completedAt = ProcessInfo.processInfo.systemUptime
             DispatchQueue.main.async { [self] in
                 isReading = false
+                guard active else { return }
+                if manual { return }
                 guard timer != nil else { return }
                 guard token == generation else {
                     // Rapid interval changes / wake coalesce into one fresh

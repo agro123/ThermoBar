@@ -225,6 +225,26 @@ final class MonitorTests: XCTestCase {
     }
 
     @MainActor
+    func testManualReadsOnlyOnRequestAndMarksStale() async {
+        let sampled = expectation(description: "manual sample")
+        let provider = ProbeProvider()
+        let monitor = TemperatureMonitor(provider: provider)
+        var updates = [String]()
+        monitor.onChange = { text in updates.append(text); if text == "CPU 48°C*" { sampled.fulfill() } }
+        monitor.start(interval: 0)
+        XCTAssertEqual(updates, ["CPU N/D"])
+        XCTAssertEqual(provider.counts.reads, 0)
+        monitor.readManually()
+        await fulfillment(of: [sampled], timeout: 2)
+        try? await Task.sleep(nanoseconds: 2_300_000_000)
+        XCTAssertEqual(provider.counts.reads, 1)
+        XCTAssertEqual(updates, ["CPU N/D", "CPU 48°C*"])
+        let closed = expectation(description: "closed")
+        monitor.stop { closed.fulfill() }
+        await fulfillment(of: [closed], timeout: 2)
+    }
+
+    @MainActor
     func testInvalidIntervalAndDeallocation() async {
         let provider = ProbeProvider()
         var monitor: TemperatureMonitor? = TemperatureMonitor(provider: provider)

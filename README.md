@@ -49,3 +49,8 @@ licencia detectada). No se incluyen dependencias ni código de esos proyectos;
 se consultaron interfaces y hechos de clasificación. Como atribución de la
 referencia inicial, se conserva la licencia MIT de Stats en Resources y bundle.
 No se ha elegido licencia de publicación para el código propio del repositorio.
+
+El menú de intervalo ofrece «Solo al hacer clic». En ese modo no hay lecturas
+periódicas: abrir el menú solicita una lectura. El asterisco en `CPU 48°C*`
+indica que es la última lectura y puede estar desactualizada. El modo se guarda
+como preferencia; después de iniciar o despertar se muestra N/D hasta hacer clic.

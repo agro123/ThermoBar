@@ -85,3 +85,10 @@ dentro de la app. Comparar RSS y physical footprint; usar Allocations/Leaks en
 un entorno donde la inspección esté permitida y distinguir carga inicial de
 crecimiento sostenido. Confirmar recuperación, un proceso y un timer. No hay
 resultado de soak final ni certificado de ausencia de fugas/carreras.
+
+## Modo manual
+
+La prueba `testManualReadsOnlyOnRequestAndMarksStale` comprueba que iniciar el
+modo no lee, que la solicitud produce `CPU 48°C*` y que no hay lecturas
+adicionales durante 2,3 segundos. Corrida: 18 pruebas, 17 aprobadas y una prueba
+de hardware omitida; la corrida física anterior aprobó las 17 pruebas existentes.
